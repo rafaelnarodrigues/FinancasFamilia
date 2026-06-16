@@ -7,8 +7,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script type="module">
 // ── FIREBASE ─────────────────────────────────────────────────
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.0/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.9.0/firebase-firestore.js";
+import { initializeApp }                             from "https://www.gstatic.com/firebasejs/11.9.0/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc }         from "https://www.gstatic.com/firebasejs/11.9.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword,
+         onAuthStateChanged, signOut }               from "https://www.gstatic.com/firebasejs/11.9.0/firebase-auth.js";
+
+const ALLOWED_EMAILS = ["rafael.narodrigues@gmail.com", "marianamgaldino@gmail.com"];
 
 const firebaseConfig = {
   apiKey: "AIzaSyBGq0J9yHHGQOWBQEBeeUxg3V_Ir2y5_XY",
@@ -19,9 +23,32 @@ const firebaseConfig = {
   appId: "1:764428823597:web:48882fdca79502d5db5ca4"
 };
 
-const fbApp = initializeApp(firebaseConfig);
-const db    = getFirestore(fbApp);
+const fbApp  = initializeApp(firebaseConfig);
+const db     = getFirestore(fbApp);
+const auth   = getAuth(fbApp);
 const DOC_REF = doc(db, "financas", "casal");
+
+// ── AUTH FUNCTIONS exposed to main script ─────────────────────
+window._fbLogin = async (email, password) => {
+  if (!ALLOWED_EMAILS.includes(email.toLowerCase().trim())) {
+    return { ok: false, error: "Acesso não autorizado." };
+  }
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    return { ok: true };
+  } catch(e) {
+    const msgs = {
+      "auth/invalid-credential":    "Email ou senha incorretos.",
+      "auth/user-not-found":        "Email ou senha incorretos.",
+      "auth/wrong-password":        "Email ou senha incorretos.",
+      "auth/too-many-requests":     "Muitas tentativas. Aguarde alguns minutos.",
+      "auth/invalid-email":         "Email inválido.",
+    };
+    return { ok: false, error: msgs[e.code] || "Erro ao entrar. Tente novamente." };
+  }
+};
+
+window._fbLogout = () => signOut(auth);
 
 window._fbSave = async (state) => {
   try {
@@ -43,9 +70,12 @@ window._fbLoad = async () => {
   }
 };
 
-// Signal that Firebase is ready
-window._fbReady = true;
-window.dispatchEvent(new Event("fb-ready"));
+// ── AUTH STATE OBSERVER — drives the whole app boot ───────────
+onAuthStateChanged(auth, (user) => {
+  window._currentUser = user || null;
+  window._fbReady = true;
+  window.dispatchEvent(new CustomEvent("fb-auth-change", { detail: { user } }));
+});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -249,6 +279,83 @@ window.dispatchEvent(new Event("fb-ready"));
   }
   .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
+
+  /* ── LOGIN SCREEN ── */
+  .login-overlay {
+    position:fixed; inset:0; z-index:999;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .login-card {
+    background:#fff; border-radius:24px; padding:36px 28px;
+    width:100%; max-width:360px;
+    box-shadow:0 8px 40px rgba(108,71,255,.12), 0 2px 8px rgba(0,0,0,.06);
+    border:1px solid var(--border);
+  }
+  .login-logo {
+    font-size:28px; font-weight:800; color:var(--accent);
+    letter-spacing:-1px; margin-bottom:4px;
+  }
+  .login-sub {
+    font-size:13px; color:var(--muted); font-weight:500; margin-bottom:28px;
+  }
+  .login-label {
+    font-size:11px; font-weight:700; color:var(--muted);
+    letter-spacing:.5px; text-transform:uppercase; margin-bottom:6px; display:block;
+  }
+  .login-input {
+    width:100%; background:var(--surface2); border:1.5px solid var(--border);
+    border-radius:12px; color:var(--text); font-size:15px; font-weight:500;
+    padding:12px 14px; outline:none; font-family:inherit;
+    transition:border-color .15s; margin-bottom:14px;
+  }
+  .login-input:focus { border-color:var(--accent); }
+  .login-btn {
+    width:100%; background:var(--accent); border:none; color:#fff;
+    font-size:15px; font-weight:700; padding:14px; border-radius:12px;
+    cursor:pointer; font-family:inherit; transition:opacity .15s;
+    margin-top:4px; letter-spacing:.1px;
+  }
+  .login-btn:hover { opacity:.9; }
+  .login-btn:disabled { opacity:.6; cursor:default; }
+  .login-error {
+    background:#fff0f3; border:1px solid #ffd6de; border-radius:10px;
+    color:var(--expense-c); font-size:13px; font-weight:600;
+    padding:10px 14px; margin-top:14px; display:none;
+  }
+  .login-error.show { display:block; }
+
+  /* ── TOPBAR USER CHIP ── */
+  .user-chip {
+    display:flex; align-items:center; gap:6px;
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:20px; padding:4px 10px 4px 6px; cursor:pointer;
+    font-size:12px; font-weight:600; color:var(--text);
+    transition:background .15s; flex-shrink:0;
+  }
+  .user-chip:hover { background:var(--border); }
+  .user-avatar {
+    width:22px; height:22px; border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),#9b74ff);
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; color:#fff; flex-shrink:0;
+  }
+
+  /* ── LOADING SCREEN ── */
+  .loading-overlay {
+    position:fixed; inset:0; z-index:998;
+    background:var(--bg);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  }
+  .loading-spinner {
+    width:36px; height:36px; border-radius:50%;
+    border:3px solid var(--border); border-top-color:var(--accent);
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .loading-text { font-size:13px; color:var(--muted); font-weight:600; }
+
   /* ── HIDDEN ── */
   .hidden { display:none !important; }
 
@@ -261,7 +368,27 @@ window.dispatchEvent(new Event("fb-ready"));
 </head>
 <body>
 
-<div class="topbar">
+<!-- ── LOADING OVERLAY ── -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Carregando...</div>
+</div>
+
+<!-- ── LOGIN SCREEN ── -->
+<div class="login-overlay hidden" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-logo">Finanças</div>
+    <div class="login-sub">Controle financeiro do casal</div>
+    <label class="login-label" for="li-email">Email</label>
+    <input class="login-input" id="li-email" type="email" placeholder="seu@email.com" autocomplete="email" />
+    <label class="login-label" for="li-pass">Senha</label>
+    <input class="login-input" id="li-pass" type="password" placeholder="••••••••" autocomplete="current-password" />
+    <button class="login-btn" id="li-btn" onclick="doLogin()">Entrar</button>
+    <div class="login-error" id="li-error"></div>
+  </div>
+</div>
+
+<div class="topbar" id="mainTopbar" style="display:none">
   <div class="logo">Finanças</div>
   <div class="month-nav">
     <button id="prevMonth">‹</button>
@@ -269,10 +396,14 @@ window.dispatchEvent(new Event("fb-ready"));
     <button id="nextMonth">›</button>
   </div>
   <button class="copy-btn" id="copyPrev">Copiar mês ant.</button>
-  <span id="syncStatus" style="font-size:10px;color:#06d6a0;opacity:0;transition:opacity .4s;white-space:nowrap;flex-shrink:0"></span>
+  <span id="syncStatus" style="font-size:10px;color:var(--income-c);opacity:0;transition:opacity .4s;white-space:nowrap;flex-shrink:0;font-weight:600"></span>
+  <div class="user-chip" onclick="doLogout()" title="Sair">
+    <div class="user-avatar" id="userAvatar">?</div>
+    <span id="userName">—</span>
+  </div>
 </div>
 
-<div class="scroll-area">
+<div class="scroll-area" id="mainContent" style="display:none">
   <div class="tabs-wrap">
   <div class="tabs">
     <div class="tab active" data-tab="consolidated">Resumo</div>
@@ -689,59 +820,34 @@ function render() {
   if(activeTab==='consolidated') renderConsolidated();
 }
 
-// ── PERSISTENCE — Firebase + localStorage fallback ───────────
+// ── PERSISTENCE ──────────────────────────────────────────────
 function scheduleSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveState, 900);
 }
 
 async function saveState() {
-  // Always keep localStorage in sync as instant fallback
   try { localStorage.setItem('finance_state', JSON.stringify(state)); } catch(_){}
-
-  // Firebase save (may not be ready yet on first call)
-  if (window._fbReady && window._fbSave) {
+  if (window._fbSave) {
     const ok = await window._fbSave(state);
-    if (ok) {
-      showSyncStatus('✓ Salvo');
-    } else {
-      showSyncStatus('⚠ Offline — salvo local');
-    }
+    showSyncStatus(ok ? '✓ Salvo' : '⚠ Salvo local');
   }
 }
 
 async function loadState() {
-  // Wait for Firebase module to signal ready (max 4s)
-  if (!window._fbReady) {
-    await new Promise(resolve => {
-      const t = setTimeout(resolve, 4000);
-      window.addEventListener('fb-ready', () => { clearTimeout(t); resolve(); }, { once: true });
-    });
-  }
-
-  // Try Firebase first
   if (window._fbLoad) {
     const data = await window._fbLoad();
-    if (data && data.users) {
-      state = data;
-      showSyncStatus('✓ Sincronizado');
-      return;
-    }
+    if (data && data.users) { state = data; showSyncStatus('✓ Sincronizado'); return; }
   }
-
-  // Fallback to localStorage
   try {
     const ls = localStorage.getItem('finance_state');
-    if (ls) {
-      state = JSON.parse(ls);
-      showSyncStatus('📱 Dados locais');
-    }
+    if (ls) { state = JSON.parse(ls); showSyncStatus('📱 Dados locais'); }
   } catch(_) {}
 }
 
-// ── SYNC STATUS INDICATOR ─────────────────────────────────────
+// ── SYNC STATUS ───────────────────────────────────────────────
 function showSyncStatus(msg) {
-  let el = document.getElementById('syncStatus');
+  const el = document.getElementById('syncStatus');
   if (!el) return;
   el.textContent = msg;
   el.style.opacity = '1';
@@ -749,11 +855,87 @@ function showSyncStatus(msg) {
   el._t = setTimeout(() => { el.style.opacity = '0'; }, 2500);
 }
 
-// ── BOOT ─────────────────────────────────────────────────────
-(async () => {
-  await loadState();
-  render();
-})();
+// ── LOGIN / LOGOUT ────────────────────────────────────────────
+async function doLogin() {
+  const email = document.getElementById('li-email').value.trim();
+  const pass  = document.getElementById('li-pass').value;
+  const btn   = document.getElementById('li-btn');
+  const errEl = document.getElementById('li-error');
+
+  if (!email || !pass) { showLoginError('Preencha email e senha.'); return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Entrando...';
+  errEl.classList.remove('show');
+
+  const result = await window._fbLogin(email, pass);
+  if (!result.ok) {
+    showLoginError(result.error);
+    btn.disabled = false;
+    btn.textContent = 'Entrar';
+  }
+  // if ok, onAuthStateChanged fires → showApp()
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById('li-error');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+
+async function doLogout() {
+  if (!confirm('Sair da conta?')) return;
+  await window._fbLogout();
+  // onAuthStateChanged fires → showLogin()
+}
+
+// ── SHOW / HIDE APP ───────────────────────────────────────────
+function showApp(user) {
+  document.getElementById('loadingOverlay').style.display = 'none';
+  document.getElementById('loginOverlay').classList.add('hidden');
+  document.getElementById('mainTopbar').style.display = 'flex';
+  document.getElementById('mainContent').style.display = 'block';
+
+  // Set user chip
+  const name = user.email.split('@')[0];
+  const displayName = name === 'rafael.narodrigues' ? 'Rafael' : 'Mariana';
+  document.getElementById('userName').textContent = displayName;
+  document.getElementById('userAvatar').textContent = displayName[0];
+}
+
+function showLogin() {
+  document.getElementById('loadingOverlay').style.display = 'none';
+  document.getElementById('loginOverlay').classList.remove('hidden');
+  document.getElementById('mainTopbar').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'none';
+}
+
+// ── ENTER KEY on login ────────────────────────────────────────
+document.getElementById('li-pass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+document.getElementById('li-email').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('li-pass').focus();
+});
+
+// ── BOOT — driven by Firebase auth state ─────────────────────
+window.addEventListener('fb-auth-change', async (e) => {
+  const user = e.detail.user;
+  if (user) {
+    await loadState();
+    render();
+    showApp(user);
+  } else {
+    showLogin();
+  }
+});
+
+// Safety timeout: if fb-auth-change never fires in 6s, show login
+setTimeout(() => {
+  if (document.getElementById('loadingOverlay').style.display !== 'none') {
+    showLogin();
+  }
+}, 6000);
 </script>
 </body>
 </html>
