@@ -218,6 +218,81 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
 .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--text);color:#fff;font-size:13px;font-weight:600;padding:10px 22px;border-radius:20px;z-index:999;opacity:0;transition:all .25s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+
+/* ── BENEFITS ── */
+.benefits-card{margin:0 14px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--card-r);padding:18px;box-shadow:var(--shadow)}
+.benefits-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.benefits-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.benefit-user-block{margin-bottom:18px}
+.benefit-user-block:last-child{margin-bottom:0}
+.benefit-user-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.benefit-user-name::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.benefit-user-name.mariana::before{background:#ec4899}
+.benefit-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.benefit-tag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;letter-spacing:.5px;min-width:32px;text-align:center;flex-shrink:0}
+.benefit-tag.va{background:#fef3c7;color:#d97706}
+.benefit-tag.vr{background:#dbeafe;color:#2563eb}
+.benefit-info{flex:1;min-width:0}
+.benefit-bar-wrap{background:var(--surface2);border-radius:99px;height:5px;overflow:hidden;margin-top:4px}
+.benefit-bar{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.benefit-bar.va{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.benefit-bar.vr{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+.benefit-numbers{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:600;margin-top:3px}
+.benefit-remaining{font-size:13px;font-weight:800}
+.benefit-remaining.ok{color:var(--income-c)}
+.benefit-remaining.warn{color:#f59e0b}
+.benefit-remaining.over{color:var(--expense-c)}
+.benefit-edit-row{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.benefit-edit-row label{font-size:11px;font-weight:600;color:var(--muted);min-width:36px}
+.benefit-edit-row input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-weight:700;padding:7px 10px;outline:none;font-family:inherit}
+.benefit-edit-row input:focus{border-color:var(--accent)}
+.benefit-config-btn{font-size:11px;font-weight:600;color:var(--muted);background:none;border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-family:inherit;transition:all .15s}
+.benefit-config-btn:hover{color:var(--accent);border-color:var(--accent)}
+.benefit-uses{margin-top:6px}
+.benefit-use-item{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surface2);border-radius:10px;margin-bottom:5px}
+.benefit-use-cat{flex:1;font-size:12px;font-weight:600;color:var(--text)}
+.benefit-use-val{font-size:13px;font-weight:700;color:var(--text)}
+.benefit-use-del{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;line-height:1;padding:0 2px;transition:color .15s}
+.benefit-use-del:hover{color:var(--danger)}
+.benefit-add-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.benefit-add-row select,.benefit-add-row input{flex:1;min-width:80px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;padding:7px 10px;outline:none;font-family:inherit;font-weight:500}
+.benefit-add-row select:focus,.benefit-add-row input:focus{border-color:var(--accent)}
+.benefit-add-row button{background:var(--accent);border:none;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit}
+.benefit-consolidated{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0}
+.bc-cell{background:var(--surface2);border-radius:12px;padding:12px;text-align:center}
+.bc-cell .bc-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.bc-cell .bc-val{font-size:16px;font-weight:800}
+.bc-cell .bc-sub{font-size:10px;color:var(--muted);font-weight:500;margin-top:2px}
+
+
+/* ── INSTALLMENTS ── */
+.inst-badge{display:inline-flex;align-items:center;gap:3px;background:#ede9fe;color:#6c47ff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;letter-spacing:.3px;flex-shrink:0;cursor:default}
+.inst-badge.partial{background:#fef3c7;color:#d97706}
+.inst-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:600;display:flex;align-items:flex-end;justify-content:center}
+.inst-modal{background:#fff;border-radius:20px 20px 0 0;padding:24px 20px 32px;width:100%;max-width:520px}
+.inst-modal h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.inst-modal p{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:20px}
+.inst-row{display:flex;gap:10px;margin-bottom:14px}
+.inst-field{flex:1}
+.inst-field label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:6px}
+.inst-field input{width:100%;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:15px;font-weight:700;padding:11px 12px;outline:none;font-family:inherit;transition:border-color .15s}
+.inst-field input:focus{border-color:var(--accent)}
+.inst-preview{background:linear-gradient(135deg,rgba(108,71,255,.06),rgba(108,71,255,.02));border:1px solid rgba(108,71,255,.15);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12px;color:var(--muted);font-weight:500;min-height:40px}
+.inst-preview strong{color:var(--text)}
+.inst-actions{display:flex;gap:10px}
+.inst-actions button{flex:1;padding:13px;border-radius:12px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;border:none}
+.inst-cancel{background:var(--surface2);color:var(--muted)}
+.inst-save{background:var(--accent);color:#fff}
+/* Installments summary card */
+.inst-summary-card{margin:0 14px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--card-r);padding:18px;box-shadow:var(--shadow)}
+.inst-summary-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.inst-summary-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface2);border-radius:12px}
+.inst-summary-dot{width:8px;height:8px;border-radius:50%;background:var(--expense-c);flex-shrink:0}
+.inst-summary-info{flex:1;min-width:0}
+.inst-summary-name{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inst-summary-meta{font-size:10px;color:var(--muted);font-weight:600;margin-top:1px}
+.inst-summary-val{font-size:13px;font-weight:800;color:var(--expense-c);flex-shrink:0}
+
 .hidden{display:none!important}
 
 @media(min-width:600px){
@@ -246,6 +321,30 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
     <input class="login-input" id="li-pass" type="password" placeholder="••••••••" autocomplete="current-password"/>
     <button class="login-btn" id="li-btn" onclick="doLogin()">Entrar</button>
     <div class="login-error" id="li-error"></div>
+  </div>
+</div>
+
+
+<!-- INSTALLMENT MODAL -->
+<div class="inst-modal-backdrop hidden" id="instModal">
+  <div class="inst-modal">
+    <h3>📆 Despesa Parcelada</h3>
+    <p>O app vai lançar automaticamente nos próximos meses.</p>
+    <div class="inst-row">
+      <div class="inst-field">
+        <label>Valor da parcela</label>
+        <input type="number" id="inst-value" placeholder="0,00" min="0" step="0.01" oninput="updateInstPreview()"/>
+      </div>
+      <div class="inst-field">
+        <label>Nº de parcelas</label>
+        <input type="number" id="inst-total" placeholder="Ex: 12" min="2" max="60" oninput="updateInstPreview()"/>
+      </div>
+    </div>
+    <div class="inst-preview" id="inst-preview">Preencha os campos acima para ver o resumo.</div>
+    <div class="inst-actions">
+      <button class="inst-cancel" onclick="closeInstModal()">Cancelar</button>
+      <button class="inst-save"   onclick="saveInstallment()">Lançar parcelas</button>
+    </div>
   </div>
 </div>
 
@@ -288,6 +387,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
       <div class="tab" data-tab="rafael">Rafael</div>
       <div class="tab" data-tab="mariana">Mariana</div>
       <div class="tab" data-tab="annual">Anual</div>
+      <div class="tab" data-tab="benefits">Benefícios</div>
     </div>
   </div>
 
@@ -314,6 +414,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
       <div><div class="bl">Saldo Líquido</div><div class="bv" id="c-balance">R$0</div></div>
       <div class="sr" id="c-saverate">—</div>
     </div>
+    <!-- BENEFITS CONSOLIDATED -->
+    <div class="section"><div class="section-title">Benefícios — VA &amp; VR</div></div>
+    <div class="benefits-card" id="benefitsConsolidated"></div>
     <div class="chart-card">
       <div class="chart-title">Receitas vs Despesas</div>
       <div id="chartIncExpWrap"><canvas id="chartIncExp"></canvas></div>
@@ -326,6 +429,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
       <div class="chart-title">Investimentos por Categoria</div>
       <div id="chartInvCatWrap"><canvas id="chartInvCat"></canvas></div>
     </div>
+    <div class="section"><div class="section-title">Parcelas Ativas</div></div>
+    <div class="inst-summary-card" id="instSummaryCard"></div>
     <div class="section"><div class="section-title">Metas</div></div>
     <div class="goals-card" id="goalsContainer"></div>
     <div class="section"><div class="section-title">Projeções</div></div>
@@ -384,6 +489,55 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Inter'
       <div class="chart-wrap"><canvas id="chartAnnual"></canvas></div>
     </div>
   </div>
+  <!-- BENEFITS TAB -->
+  <div id="tab-benefits" class="hidden">
+    <div class="section" style="padding-bottom:10px">
+      <div class="section-title">Saldo de VA e VR</div>
+    </div>
+
+    <!-- RAFAEL -->
+    <div class="benefits-card">
+      <div class="benefits-header">
+        <span class="benefit-user-name">Rafael</span>
+        <button class="benefit-config-btn" onclick="toggleBenefitConfig('rafael')">⚙ Configurar saldos</button>
+      </div>
+      <div id="rafael-benefit-config" class="hidden" style="margin-bottom:14px;padding:12px;background:var(--surface2);border-radius:12px">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase">Saldo mensal recebido</div>
+        <div class="benefit-edit-row">
+          <label>🟡 VA</label>
+          <input type="number" id="rafael-va-total" placeholder="Ex: 600" oninput="updateBenefitTotal('rafael','va',+this.value)"/>
+        </div>
+        <div class="benefit-edit-row">
+          <label>🔵 VR</label>
+          <input type="number" id="rafael-vr-total" placeholder="Ex: 400" oninput="updateBenefitTotal('rafael','vr',+this.value)"/>
+        </div>
+      </div>
+      <div id="rafael-va-block"></div>
+      <div id="rafael-vr-block"></div>
+    </div>
+
+    <!-- MARIANA -->
+    <div class="benefits-card">
+      <div class="benefits-header">
+        <span class="benefit-user-name mariana">Mariana</span>
+        <button class="benefit-config-btn" onclick="toggleBenefitConfig('mariana')">⚙ Configurar saldos</button>
+      </div>
+      <div id="mariana-benefit-config" class="hidden" style="margin-bottom:14px;padding:12px;background:var(--surface2);border-radius:12px">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase">Saldo mensal recebido</div>
+        <div class="benefit-edit-row">
+          <label>🟡 VA</label>
+          <input type="number" id="mariana-va-total" placeholder="Ex: 400" oninput="updateBenefitTotal('mariana','va',+this.value)"/>
+        </div>
+        <div class="benefit-edit-row">
+          <label>🔵 VR</label>
+          <input type="number" id="mariana-vr-total" placeholder="Ex: 300" oninput="updateBenefitTotal('mariana','vr',+this.value)"/>
+        </div>
+      </div>
+      <div id="mariana-va-block"></div>
+      <div id="mariana-vr-block"></div>
+    </div>
+  </div>
+
 </div>
 
 <div class="toast" id="toast"></div>
@@ -403,7 +557,11 @@ const MONTHS_PT = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','
 let state = {
   selectedMonth: new Date().toISOString().slice(0,7),
   users: { rafael:{months:{}}, mariana:{months:{}} },
-  goals: []
+  goals: [],
+  benefits: {
+    rafael:  { va:{ total:0, uses:[] }, vr:{ total:0, uses:[] } },
+    mariana: { va:{ total:0, uses:[] }, vr:{ total:0, uses:[] } }
+  }
 };
 let charts = {};
 let saveTimer = null;
@@ -493,11 +651,12 @@ document.querySelectorAll('.tab').forEach(t => {
     activeTab = t.dataset.tab;
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
-    ['consolidated','rafael','mariana','annual'].forEach(id => {
+    ['consolidated','rafael','mariana','annual','benefits'].forEach(id => {
       document.getElementById('tab-'+id).classList.toggle('hidden', id!==activeTab);
     });
     if (activeTab==='consolidated') renderConsolidated();
     if (activeTab==='annual')       renderAnnual();
+    if (activeTab==='benefits')     renderBenefits();
   };
 });
 
@@ -555,11 +714,21 @@ function renderEntries(user, type) {
 
     const div = document.createElement('div');
     div.className = 'entry';
+    const instBadge = entry.installment
+      ? `<span class="inst-badge${entry.installment.current<entry.installment.total?' partial':''}"
+           title="${entry.installment.current}ª de ${entry.installment.total} parcelas">
+           ${entry.installment.current}/${entry.installment.total}
+         </span>`
+      : (type==='expenses'
+          ? `<span class="entry-note-icon" title="Lançar como parcelado"
+               onclick="openInstModal('${user}',${i})">🔄</span>`
+          : '');
+
     div.innerHTML = `
       <div class="entry-dot" style="background:${DOT[type]}"></div>
       <div class="entry-cat">
         <select onchange="updateEntry('${user}','${type}',${i},'category',this.value)">
-          ${CATS[type].map(c=>`<option${c===entry.category?' selected':''}>${c}</option>`).join('')}
+          ${CATS[type].map(c=>`<option${c===entry.category?' selected':''} >${c}</option>`).join('')}
         </select>
       </div>
       <div class="entry-val">
@@ -569,6 +738,7 @@ function renderEntries(user, type) {
           oninput="updateEntry('${user}','${type}',${i},'value',+this.value)"
           onblur="this.value&&(this.value=(+this.value).toFixed(2))"/>
       </div>
+      ${instBadge}
       <span class="entry-note-icon${entry.note?' has-note':''}" title="${entry.note||'Adicionar nota'}"
         onclick="openNote('${user}','${type}',${i})">📝</span>
     `;
@@ -626,6 +796,9 @@ function saveNote() {
 }
 document.getElementById('noteModal').addEventListener('click', e=>{
   if (e.target===document.getElementById('noteModal')) closeNote();
+});
+document.getElementById('instModal').addEventListener('click', e=>{
+  if (e.target===document.getElementById('instModal')) closeInstModal();
 });
 
 // ── USER SUMMARY ─────────────────────────────────────────────
@@ -702,6 +875,8 @@ function renderConsolidated() {
   document.getElementById('c-saverate').textContent = inc>0 ? `Poupança: ${Math.round((inv/inc)*100)}%` : '';
 
   renderCharts(rm, mm, inc, exp, inv);
+  renderBenefitsConsolidated();
+  renderInstSummary();
   renderGoals();
   renderProjections();
 }
@@ -928,6 +1103,323 @@ function render() {
   if (activeTab==='annual')       renderAnnual();
 }
 
+
+
+// ── INSTALLMENTS ──────────────────────────────────────────────
+let instCtx = null; // {user, idx, category, note}
+
+function addMonths(ym, n) {
+  let [y,m] = ym.split('-').map(Number);
+  m += n; while(m>12){m-=12;y++;} 
+  return `${y}-${String(m).padStart(2,'0')}`;
+}
+
+function openInstModal(user, idx) {
+  const entry = getMonth(user, state.selectedMonth).expenses[idx];
+  instCtx = { user, idx, category: entry.category, note: entry.note||'' };
+  // pre-fill value if entry already has one
+  document.getElementById('inst-value').value = entry.value > 0 ? entry.value : '';
+  document.getElementById('inst-total').value = '';
+  document.getElementById('inst-preview').innerHTML = 'Preencha os campos acima para ver o resumo.';
+  document.getElementById('instModal').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('inst-value').focus(), 60);
+}
+
+function closeInstModal() {
+  document.getElementById('instModal').classList.add('hidden');
+  instCtx = null;
+}
+
+function updateInstPreview() {
+  const val   = +document.getElementById('inst-value').value;
+  const total = +document.getElementById('inst-total').value;
+  const el    = document.getElementById('inst-preview');
+  if (!val || !total || total < 2) { el.innerHTML = 'Preencha os campos acima para ver o resumo.'; return; }
+
+  const start = state.selectedMonth;
+  const end   = addMonths(start, total - 1);
+  const [sy,sm] = start.split('-');
+  const [ey,em] = end.split('-');
+
+  el.innerHTML = `
+    <strong>${fmt(val)}/mês</strong> × ${total} parcelas = <strong>${fmt(val*total)} total</strong><br>
+    De <strong>${MONTHS_PT[+sm-1]}/${sy}</strong> até <strong>${MONTHS_PT[+em-1]}/${ey}</strong>
+  `;
+}
+
+function saveInstallment() {
+  const val   = +document.getElementById('inst-value').value;
+  const total = +document.getElementById('inst-total').value;
+
+  if (!val || val <= 0)    { toast('Informe o valor da parcela'); return; }
+  if (!total || total < 2) { toast('Informe ao menos 2 parcelas'); return; }
+  if (!instCtx)            return;
+
+  const { user, idx, category, note } = instCtx;
+  const instId = `inst_${Date.now()}`; // unique id to link all parcels
+
+  // Update the existing entry (current month = parcela 1)
+  const curMonth = getMonth(user, state.selectedMonth);
+  curMonth.expenses[idx] = {
+    category, value: val, note,
+    installment: { id: instId, current: 1, total }
+  };
+
+  // Create entries for months 2..N
+  for (let p = 2; p <= total; p++) {
+    const ym = addMonths(state.selectedMonth, p - 1);
+    const m  = getMonth(user, ym);
+    // avoid duplicate (same instId already there)
+    const exists = m.expenses.some(e => e.installment?.id === instId);
+    if (!exists) {
+      m.expenses.push({
+        category, value: val, note: note ? `${note} (parcela ${p}/${total})` : '',
+        installment: { id: instId, current: p, total }
+      });
+    }
+  }
+
+  closeInstModal();
+  renderEntries(user, 'expenses');
+  updateUserSummary(user);
+  renderInstSummary();
+  scheduleSave();
+  toast(`${total} parcelas lançadas ✓`);
+}
+
+// ── INSTALLMENT SUMMARY (Consolidated) ────────────────────────
+function renderInstSummary() {
+  const el = document.getElementById('instSummaryCard');
+  if (!el) return;
+  const cur = state.selectedMonth;
+
+  // Collect all active installments visible in current month or future
+  const active = [];
+  ['rafael','mariana'].forEach(user => {
+    Object.entries(state.users[user].months).forEach(([ym, mdata]) => {
+      (mdata.expenses||[]).forEach(e => {
+        if (!e.installment) return;
+        const { id, current, total } = e.installment;
+        // Only show if this is the current month or future
+        if (ym < cur) return;
+        // Only show each installment series once (by lowest future month)
+        if (!active.find(a => a.id === id && a.ym === ym)) {
+          active.push({ id, ym, current, total, category: e.category, value: e.value, user });
+        }
+      });
+    });
+  });
+
+  // Group by installment id — keep only the current month entry per series
+  const seen = new Set();
+  const series = [];
+  // Sort by month asc so we pick the earliest occurrence per id
+  active.sort((a,b) => a.ym.localeCompare(b.ym));
+  active.forEach(a => {
+    if (seen.has(a.id)) return;
+    seen.add(a.id);
+    const remaining = a.total - a.current + 1;
+    const totalLeft = remaining * a.value;
+    series.push({ ...a, remaining, totalLeft });
+  });
+
+  if (!series.length) {
+    el.innerHTML = '<div style="font-size:13px;color:var(--muted);font-weight:500">Nenhuma parcela ativa este mês.</div>';
+    return;
+  }
+
+  const count   = series.length;
+  const monthly = series.filter(s => s.ym === cur).reduce((a,b) => a + b.value, 0);
+
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span style="font-size:13px;font-weight:700;color:var(--text)">${count} série${count>1?'s':''} ativa${count>1?'s':''}</span>
+      <span style="font-size:12px;font-weight:700;color:var(--expense-c)">${fmt(monthly)}/mês comprometido</span>
+    </div>
+    <div class="inst-summary-list">
+      ${series.map(s => `
+        <div class="inst-summary-item">
+          <div class="inst-summary-dot"></div>
+          <div class="inst-summary-info">
+            <div class="inst-summary-name">${s.category}${s.user==='rafael'?' · Rafael':' · Mariana'}</div>
+            <div class="inst-summary-meta">Parcela ${s.current}/${s.total} · ${s.remaining} restante${s.remaining>1?'s':''} · ${fmt(s.totalLeft)} no total</div>
+          </div>
+          <div class="inst-summary-val">${fmt(s.value)}/mês</div>
+        </div>`).join('')}
+    </div>`;
+}
+
+// ── BENEFITS ─────────────────────────────────────────────────
+const BENEFIT_CATS = {
+  va: ['Mercado','Hortifruti','Padaria','Açougue','Farmácia','Outros'],
+  vr: ['Restaurante','Lanchonete','Delivery','Café','Outros']
+};
+
+function ensureBenefits() {
+  if (!state.benefits) state.benefits = {
+    rafael:  { va:{total:0,uses:[]}, vr:{total:0,uses:[]} },
+    mariana: { va:{total:0,uses:[]}, vr:{total:0,uses:[]} }
+  };
+  ['rafael','mariana'].forEach(u => {
+    if (!state.benefits[u]) state.benefits[u] = { va:{total:0,uses:[]}, vr:{total:0,uses:[]} };
+    ['va','vr'].forEach(t => {
+      if (!state.benefits[u][t]) state.benefits[u][t] = {total:0,uses:[]};
+      if (!state.benefits[u][t].uses) state.benefits[u][t].uses = [];
+    });
+  });
+}
+
+function toggleBenefitConfig(user) {
+  const el = document.getElementById(`${user}-benefit-config`);
+  el.classList.toggle('hidden');
+  if (!el.classList.contains('hidden')) {
+    ensureBenefits();
+    document.getElementById(`${user}-va-total`).value = state.benefits[user].va.total || '';
+    document.getElementById(`${user}-vr-total`).value = state.benefits[user].vr.total || '';
+  }
+}
+
+function updateBenefitTotal(user, type, val) {
+  ensureBenefits();
+  state.benefits[user][type].total = val;
+  renderBenefitBlock(user, type);
+  renderBenefitsConsolidated();
+  scheduleSave();
+}
+
+function addBenefitUse(user, type) {
+  ensureBenefits();
+  const catEl = document.getElementById(`${user}-${type}-addcat`);
+  const valEl = document.getElementById(`${user}-${type}-addval`);
+  const cat   = catEl.value;
+  const val   = +valEl.value;
+  if (!val || val <= 0) { toast('Informe um valor válido'); return; }
+  const month = state.selectedMonth;
+  // store use with month tag
+  state.benefits[user][type].uses.push({ month, category: cat, value: val });
+  valEl.value = '';
+  renderBenefitBlock(user, type);
+  renderBenefitsConsolidated();
+  scheduleSave();
+  toast('Uso lançado ✓');
+}
+
+function removeBenefitUse(user, type, idx) {
+  ensureBenefits();
+  state.benefits[user][type].uses.splice(idx, 1);
+  renderBenefitBlock(user, type);
+  renderBenefitsConsolidated();
+  scheduleSave();
+}
+
+function getBenefitUsesForMonth(user, type, month) {
+  ensureBenefits();
+  return (state.benefits[user][type].uses || []).filter(u => u.month === month);
+}
+
+function renderBenefitBlock(user, type) {
+  ensureBenefits();
+  const month   = state.selectedMonth;
+  const data    = state.benefits[user][type];
+  const total   = data.total || 0;
+  const uses    = getBenefitUsesForMonth(user, type, month);
+  const spent   = uses.reduce((a,b) => a + (+b.value||0), 0);
+  const rem     = total - spent;
+  const pct     = total > 0 ? Math.min(100, Math.round((spent/total)*100)) : 0;
+  const remCls  = rem < 0 ? 'over' : rem < total*0.2 ? 'warn' : 'ok';
+  const label   = type === 'va' ? '🟡 Vale Alimentação' : '🔵 Vale Refeição';
+
+  const el = document.getElementById(`${user}-${type}-block`);
+  if (!el) return;
+
+  const usesHTML = uses.map((u,i) => `
+    <div class="benefit-use-item">
+      <span class="benefit-use-cat">${u.category}</span>
+      <span class="benefit-use-val">${fmt(u.value)}</span>
+      <button class="benefit-use-del" onclick="removeBenefitUse('${user}','${type}',${
+        state.benefits[user][type].uses.indexOf(u)
+      })">×</button>
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;font-weight:700;color:var(--text)">${label}</span>
+        <span class="benefit-remaining ${remCls}">${rem>=0?'':'−'}${fmt(Math.abs(rem))} restando</span>
+      </div>
+      ${total > 0 ? `
+      <div class="benefit-bar-wrap">
+        <div class="benefit-bar ${type}" style="width:${pct}%"></div>
+      </div>
+      <div class="benefit-numbers">
+        <span>Gasto: ${fmt(spent)}</span>
+        <span>Total: ${fmt(total)}</span>
+      </div>` : `<div style="font-size:12px;color:var(--muted);font-weight:500">Configure o saldo mensal acima ↑</div>`}
+    </div>
+    <div class="benefit-uses">${usesHTML}</div>
+    <div class="benefit-add-row">
+      <select id="${user}-${type}-addcat">
+        ${BENEFIT_CATS[type].map(c=>`<option>${c}</option>`).join('')}
+      </select>
+      <input type="number" id="${user}-${type}-addval" placeholder="R$ valor" min="0" step="0.01"/>
+      <button onclick="addBenefitUse('${user}','${type}')">+</button>
+    </div>`;
+}
+
+function renderBenefits() {
+  ensureBenefits();
+  ['rafael','mariana'].forEach(user => {
+    ['va','vr'].forEach(type => renderBenefitBlock(user, type));
+    // sync config inputs if visible
+    const cfg = document.getElementById(`${user}-benefit-config`);
+    if (cfg && !cfg.classList.contains('hidden')) {
+      document.getElementById(`${user}-va-total`).value = state.benefits[user].va.total || '';
+      document.getElementById(`${user}-vr-total`).value = state.benefits[user].vr.total || '';
+    }
+  });
+}
+
+function renderBenefitsConsolidated() {
+  ensureBenefits();
+  const el = document.getElementById('benefitsConsolidated');
+  if (!el) return;
+  const month = state.selectedMonth;
+
+  let totalVA=0, spentVA=0, totalVR=0, spentVR=0;
+  ['rafael','mariana'].forEach(u => {
+    totalVA += state.benefits[u].va.total || 0;
+    spentVA += getBenefitUsesForMonth(u,'va',month).reduce((a,b)=>a+(+b.value||0),0);
+    totalVR += state.benefits[u].vr.total || 0;
+    spentVR += getBenefitUsesForMonth(u,'vr',month).reduce((a,b)=>a+(+b.value||0),0);
+  });
+
+  const remVA = totalVA - spentVA;
+  const remVR = totalVR - spentVR;
+  const pctVA = totalVA>0 ? Math.min(100,Math.round((spentVA/totalVA)*100)) : 0;
+  const pctVR = totalVR>0 ? Math.min(100,Math.round((spentVR/totalVR)*100)) : 0;
+
+  if (totalVA===0 && totalVR===0) {
+    el.innerHTML='<div style="font-size:13px;color:var(--muted);font-weight:500">Configure os valores na aba <strong>Benefícios</strong>.</div>';
+    return;
+  }
+
+  el.innerHTML = `
+    <div class="benefit-consolidated">
+      <div class="bc-cell">
+        <div class="bc-label">🟡 Vale Alimentação</div>
+        <div class="bc-val" style="color:${remVA<0?'var(--expense-c)':remVA<totalVA*.2?'#f59e0b':'var(--income-c)'}">${fmt(remVA)}</div>
+        <div class="bc-sub">restando de ${fmt(totalVA)} · ${pctVA}% usado</div>
+        <div class="benefit-bar-wrap" style="margin-top:6px"><div class="benefit-bar va" style="width:${pctVA}%"></div></div>
+      </div>
+      <div class="bc-cell">
+        <div class="bc-label">🔵 Vale Refeição</div>
+        <div class="bc-val" style="color:${remVR<0?'var(--expense-c)':remVR<totalVR*.2?'#f59e0b':'var(--income-c)'}">${fmt(remVR)}</div>
+        <div class="bc-sub">restando de ${fmt(totalVR)} · ${pctVR}% usado</div>
+        <div class="benefit-bar-wrap" style="margin-top:6px"><div class="benefit-bar vr" style="width:${pctVR}%"></div></div>
+      </div>
+    </div>`;
+}
+
 // ── PERSISTENCE ──────────────────────────────────────────────
 function scheduleSave() {
   clearTimeout(saveTimer);
@@ -943,7 +1435,7 @@ async function saveState() {
 async function loadState() {
   if (window._fb) {
     const data = await window._fb.load();
-    if (data?.users) { state=data; showSync('✓ Sincronizado'); return; }
+    if (data?.users) { state=data; ensureBenefits(); showSync('✓ Sincronizado'); return; }
   }
   try {
     const ls = localStorage.getItem('finance_state');
@@ -991,7 +1483,7 @@ document.getElementById('li-email').addEventListener('keydown',e=>{if(e.key==='E
 
 window.addEventListener('fb-auth', async e=>{
   const user=e.detail.user;
-  if(user){await loadState();render();showApp(user);}
+  if(user){await loadState();render();renderInstSummary();showApp(user);}
   else{showLogin();}
 });
 setTimeout(()=>{
